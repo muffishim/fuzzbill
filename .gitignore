@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+runs/
+.evidence/
+reports/
+contracts/cache/
+contracts/out/
+contracts/lib/
+*.log
+.DS_Store

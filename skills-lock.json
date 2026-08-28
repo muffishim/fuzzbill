@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": {
+    "celo-builders": {
+      "source": "celobuilders.xyz",
+      "sourceUrl": "https://celobuilders.xyz",
+      "sourceType": "well-known",
+      "computedHash": "193104a562889f4cefa865d8deeff0e1b70caee1ce9cd6d066907baacab8647d",
+      "wellKnownDigest": "sha256:ce68392ea6c4e64bdc5d3e2ad096f278a71e3f99fa216cd88b8d4c21ee82a053"
+    }
+  }
+}

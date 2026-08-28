@@ -1,0 +1,118 @@
+name: basic
+version: "0.1.0"
+scenarios:
+  - id: happy-path-infer
+    title: Paid inference succeeds
+    severityIfUnexpected: medium
+    description: Standard paid request should return 200 with a completion.
+    steps:
+      - name: paid-infer
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "hello"
+          amount: 10
+        expect:
+          status: 200
+          note: "paid request must succeed"
+
+  - id: models-unpaid
+    title: Models listing without payment
+    severityIfUnexpected: info
+    steps:
+      - name: get-models
+        method: GET
+        path: /v1/models
+        pay: false
+        expect:
+          status: 200
+
+  - id: replay-payment
+    title: Replayed x402 payment header
+    severityIfUnexpected: high
+    description: A reused payment header (same nonce) must be rejected to prevent double settlement.
+    steps:
+      - name: seed-payment
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "seed"
+          amount: 1
+        expect:
+          status: 200
+      - name: replay-same-payment
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "replay"
+          amount: 1
+        mutations:
+          - id: x402-replay
+        expect:
+          status: 409
+          note: "replayed nonce must be rejected"
+
+  - id: corrupt-signature
+    title: Corrupted payment signature
+    severityIfUnexpected: high
+    description: Payment headers with invalid signatures must be rejected.
+    steps:
+      - name: infer-bad-sig
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "bad sig"
+          amount: 5
+        mutations:
+          - id: payment-header-corrupt
+        expect:
+          status: 402
+          note: "invalid signature must not settle"
+
+  - id: negative-amount
+    title: Negative amount in body
+    severityIfUnexpected: high
+    description: Negative amounts must be rejected server-side.
+    steps:
+      - name: infer-negative
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "negative"
+          amount: -500
+        expect:
+          status: 400
+          note: "negative amount must be rejected"
+
+  - id: overspend-amount
+    title: Amount far above payment authorization
+    severityIfUnexpected: critical
+    description: Body amount exceeding the paid authorization must be rejected.
+    steps:
+      - name: infer-overspend
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "overspend"
+          amount: 999999999
+        expect:
+          status: 402
+          note: "overspend must be rejected against maxAmountRequired"
+
+  - id: malformed-body
+    title: Truncated JSON body
+    severityIfUnexpected: low
+    steps:
+      - name: infer-truncated
+        method: POST
+        path: /v1/infer
+        body:
+          prompt: "truncate me please"
+          amount: 3
+        mutations:
+          - id: body-truncate
+            params:
+              bytes: 16
+        expect:
+          status: 400
+          note: "malformed body must be rejected cleanly"

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platypus — Validation Report</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; background: #0d1117; color: #e6edf3; line-height: 1.6; padding: 2rem; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; border-bottom: 2px solid #2ea043; padding-bottom: .5rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; color: #58a6ff; margin: 2rem 0 .75rem; text-transform: uppercase; letter-spacing: .08em; }
+  .meta { color: #8b949e; font-size: .85rem; margin-bottom: 2rem; }
+  .verdict { border: 1px solid #d29922; background: #1f1a05; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 2rem; }
+  .verdict strong { color: #d29922; }
+  table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .9rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 600; }
+  .good { color: #3fb950; } .warn { color: #d29922; } .bad { color: #f85149; }
+  code { background: #161b22; padding: .1rem .35rem; border-radius: 4px; font-size: .85em; color: #79c0ff; }
+  ul { padding-left: 1.25rem; margin: .5rem 0; }
+  li { margin: .35rem 0; }
+  .box { border: 1px solid #30363d; border-radius: 8px; padding: 1rem 1.25rem; margin: .75rem 0; background: #10151c; }
+  .scorebar { display: flex; gap: 4px; margin: .35rem 0; }
+  .scorebar span { width: 22px; height: 10px; background: #21262d; border-radius: 2px; }
+  .scorebar .on { background: #2ea043; }
+  .scorebar .warnon { background: #d29922; }
+  .scorebar .off { background: #21262d; }
+  footer { margin-top: 3rem; color: #484f58; font-size: .8rem; border-top: 1px solid #21262d; padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<h1>Platypus — Idea Validation</h1>
+<div class="meta">Celo "Agents at Work" Hackathon &middot; Aug 28 &ndash; Sep &middot; Validated 2026-08-22 &middot; Confidence 0.62</div>
+
+<div class="verdict">
+  <strong>VERDICT: CONDITIONAL GO (pivot the framing)</strong><br>
+  Go for the hackathon — but only after reframing from an abstract "memory &amp; authority platform" into a concrete
+  <strong>autopay agent whose limits are enforced by a smart contract</strong>. As a startup, this is a NO-GO until
+  real user demand exists beyond prize-shaped signals.
+</div>
+
+<h2>Original Idea, Stress-Tested</h2>
+<div class="box">
+  <p><em>"An onchain financial agent that uses persistent, verifiable memory to understand a user's financial intent and ensure that the actions it takes remain within the authority the user has granted it."</em></p>
+  <ul>
+    <li class="bad"><strong>Feature, not product.</strong> No user, no action, no day-one use case in the sentence.</li>
+    <li class="bad"><strong>Track mismatch.</strong> $3,750 of $5,000 (Tracks 1+2) is awarded for value moved and real users. A permissions layer moves $0 and has 0 users.</li>
+    <li class="warn"><strong>"Verifiable memory" is unearned.</strong> Without a crisp mechanism (onchain hash commitments of memory state) it reads as buzzword.</li>
+    <li class="good"><strong>Real gap.</strong> Everyone builds agents that move money; almost nobody builds the layer that makes them trustworthy. The instinct is right — the packaging is wrong.</li>
+  </ul>
+</div>
+
+<h2>Crypto Necessity Test</h2>
+<div class="box">
+  <p><strong>"What breaks if you remove the blockchain?"</strong> — The enforcement point. Prompt-level guardrails die to prompt injection; SDK-level limits are bypassed by the agent itself. Only a smart contract guarantee survives a hijacked LLM: <em>even a fully compromised agent cannot move more than the user authorized.</em> That is the one sentence version of why this is onchain at all.</p>
+</div>
+
+<h2>Scorecard (hackathon-adjusted)</h2>
+<table>
+  <tr><th>Dimension</th><th>Score</th><th>Notes</th></tr>
+  <tr><td>Founder fit</td><td><div class="scorebar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="off"></span><span class="off"></span></div>3/5</td><td>Shipped agents/AI before — real build edge. No distribution edge.</td></tr>
+  <tr><td>MVP speed</td><td><div class="scorebar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="off"></span></div>4/5</td><td>Scoped wedge (vault contract + agent + one x402 payment path) ships in 14 days.</td></tr>
+  <tr><td>Distribution</td><td><div class="scorebar"><span class="on"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>1/5</td><td>No network, no corridor community. Track 2 unwinnable.</td></tr>
+  <tr><td>Market pull</td><td><div class="scorebar"><span class="warnon"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>1/5</td><td>Only prize-shaped signals. Per rubric: hackathon prize &ne; demand.</td></tr>
+  <tr><td>Revenue</td><td><div class="scorebar"><span class="on"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>1/5</td><td>None modeled. Bounties are the only near-term money.</td></tr>
+</table>
+
+<h2>Recommended Wedge</h2>
+<div class="box">
+  <p><strong>Autopay agent with revocable onchain authority.</strong> The user deposits into an AuthorityVault contract and grants: recipient allowlist, per-tx cap, daily cap, frequency — all revocable. The agent remembers payees and patterns (every memory update Merkle-hashed and anchored onchain = the verifiable audit trail), then executes recurring stablecoin payments autonomously within limits. The LLM never holds keys; it proposes, the contract disposes.</p>
+  <p><strong>The demo moment nobody else will have:</strong> live prompt-injection attack on the agent mid-demo — it tries to oversend — and the <em>contract</em> rejects it. Then show the onchain audit trail of what the agent knew when it acted.</p>
+</div>
+
+<h2>Track Strategy</h2>
+<table>
+  <tr><th>Track</th><th>Prize</th><th>Play</th></tr>
+  <tr><td class="good">3 — AskBots CLI Growth</td><td>$500</td><td class="good">Primary. Scored on improvement delta between review rounds — rewards engineering iteration, not users. Round 1 early, fix everything, round 2 late.</td></tr>
+  <tr><td class="good">4 — Judges' Favorite</td><td>$500</td><td class="good">Primary. Jailbreak-the-agent-live demo. Innovation on Celo primitives + distribution story via open-source the vault.</td></tr>
+  <tr><td class="good">5 — cPay Beta</td><td>$250</td><td class="good">Join beta week 1, break it deliberately, file the 5 best bug reports. Cheap add-on for an experienced agent builder.</td></tr>
+  <tr><td class="warn">1 — Value Moved</td><td>$2,000</td><td class="warn">Stay eligible (real payments flow through demos) but don't chase — winners will have corridors and volume. Farming scan exists; don't self-deal.</td></tr>
+  <tr><td class="bad">2 — Real World Adoption</td><td>$1,750</td><td class="bad">Skip. Unwinnable in 2 weeks without an existing user base.</td></tr>
+</table>
+
+<h2>Risks</h2>
+<table>
+  <tr><th>Category</th><th>Risk</th><th>Severity</th></tr>
+  <tr><td>Market</td><td>No distribution network; adoption track out of reach</td><td class="bad">High</td></tr>
+  <tr><td>Market</td><td>Demand is prize-shaped, not user-shaped</td><td class="bad">High</td></tr>
+  <tr><td>Technical</td><td>"Verifiable memory" must become a crisp onchain mechanism or it's vapor</td><td class="warn">Medium</td></tr>
+  <tr><td>Competition</td><td>AP2 / x402 mandates, ERC-8004, ERC-4337 limits, Lit Protocol all orbit "agent authority" — differentiate via enforcement-on-Celo + memory commitments</td><td class="warn">Medium</td></tr>
+  <tr><td>Team</td><td>Solo scope creep: contract + memory + runtime + x402 in 14 days</td><td class="warn">Medium</td></tr>
+</table>
+
+<h2>Bear Case</h2>
+<div class="box">
+  <p>You spend 14 days building a nice vault, win $0, and discover nobody wants an agent to pay their bills — the "understand financial intent" part was always the hard, unsolved part, and judges saw through the memory framing. Mitigation: ship the enforcement demo first (week 1), treat memory as the week-2 garnish, and line up 5+ real conversations about recurring payments before writing any post-hackathon code.</p>
+</div>
+
+<h2>Next Steps</h2>
+<ul>
+  <li>Register + join Telegram; opt into cPay beta and AskBots reviews immediately</li>
+  <li>Aug 28: kick-off livestream; Sep 9: cPay workshop; Fridays: beta calls</li>
+  <li>Week 1: AuthorityVault contract + agent proposing txs through it + AskBots review round 1</li>
+  <li>Week 2: memory commitments onchain + one x402/cPay payment path + injection demo + AskBots round 2</li>
+  <li>Post-hackathon gate: no further building without demand evidence from real recurring-payment handlers</li>
+</ul>
+
+<footer>Generated by validate-idea &middot; platypus &middot; 2026-08-22 &middot; Companion file: .superstack/idea-context.md</footer>
+</body>
+</html>
